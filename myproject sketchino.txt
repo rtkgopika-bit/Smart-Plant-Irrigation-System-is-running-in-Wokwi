@@ -1,0 +1,37 @@
+
+#define SOIL_SENSOR 34
+#define PUMP_LED 2
+
+int sensorValue;
+int moisturePercent;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PUMP_LED, OUTPUT);
+}
+
+void loop() {
+
+  // Read sensor value
+  sensorValue = analogRead(SOIL_SENSOR);
+
+  // Convert reading into approximate moisture %
+  moisturePercent = map(sensorValue, 3500, 1500, 0, 100);
+  moisturePercent = constrain(moisturePercent, 0, 100);
+
+  Serial.print("Soil Moisture: ");
+  Serial.print(moisturePercent);
+  Serial.println("%");
+
+  // Check soil condition
+  if (moisturePercent < 35) {
+    digitalWrite(PUMP_LED, HIGH);
+    Serial.println("Soil is DRY - Pump ON");
+  }
+  else {
+    digitalWrite(PUMP_LED, LOW);
+    Serial.println("Soil is WET - Pump OFF");
+  }
+
+  delay(2000);
+}
